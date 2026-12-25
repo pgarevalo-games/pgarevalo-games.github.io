@@ -61,7 +61,7 @@
 
     <section id="games-grid" class="games-grid">
       <article class="game-card featured" data-repo="mathjump">
-        <a id="mj-media-link" class="card-media" href="/mathjump/" target="_blank" rel="noopener noreferrer" aria-label="Jugar a Math Jump">
+        <a id="mj-media-link" class="card-media" href="/mathjump/" aria-label="Jugar a Math Jump">
           <img
             src="assets/mathjump-preview.png"
             alt="Math Jump — Grades 1–10 · 50 Worlds"
@@ -84,7 +84,7 @@
             <span id="mj-tag-worlds" class="tag">50 Mundos</span>
           </div>
           <div class="card-actions">
-            <a id="mj-play-btn" class="btn btn-primary" href="/mathjump/" target="_blank" rel="noopener noreferrer">▶ Jugar ahora</a>
+            <a id="mj-play-btn" class="btn btn-primary" href="/mathjump/">▶ Jugar ahora</a>
             <a
               class="btn btn-ghost"
               href="https://github.com/pgarevalo-games/mathjump"
@@ -98,7 +98,7 @@
       </article>
 
       <article class="game-card featured" data-repo="roscokids">
-        <a id="rk-media-link" class="card-media" href="/roscokids/" target="_blank" rel="noopener noreferrer" aria-label="Jugar a RoscoKids">
+        <a id="rk-media-link" class="card-media" href="/roscokids/" aria-label="Jugar a RoscoKids">
           <img
             src="assets/roscokids-preview.png"
             alt="RoscoKids — Juego del Rosco por voz para niños y adultos"
@@ -121,7 +121,7 @@
             <span id="rk-tag-voice" class="tag">Por voz</span>
           </div>
           <div class="card-actions">
-            <a id="rk-play-btn" class="btn btn-primary" href="/roscokids/" target="_blank" rel="noopener noreferrer">▶ Jugar ahora</a>
+            <a id="rk-play-btn" class="btn btn-primary" href="/roscokids/">▶ Jugar ahora</a>
             <a
               class="btn btn-ghost"
               href="https://github.com/pgarevalo-games/roscokids"
@@ -306,8 +306,6 @@
         const media = document.createElement('a');
         media.className = 'card-media';
         media.href = playUrl;
-        media.target = '_blank';
-        media.rel = 'noopener noreferrer';
         media.setAttribute('aria-label', s.playAria(title));
 
         const img = document.createElement('img');
@@ -348,8 +346,6 @@
         const playBtn = document.createElement('a');
         playBtn.className = 'btn btn-primary';
         playBtn.href = playUrl;
-        playBtn.target = '_blank';
-        playBtn.rel = 'noopener noreferrer';
         playBtn.textContent = s.playNow;
 
         const codeBtn = document.createElement('a');
