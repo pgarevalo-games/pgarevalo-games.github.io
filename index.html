@@ -60,11 +60,11 @@
     </section>
 
     <section id="games-grid" class="games-grid">
-      <article class="game-card featured" data-repo="supermariomates">
-        <a id="smm-media-link" class="card-media" href="/supermariomates/" aria-label="Jugar a Super Mario Mates">
+      <article class="game-card featured" data-repo="mathjump">
+        <a id="mj-media-link" class="card-media" href="/mathjump/" aria-label="Jugar a Math Jump">
           <img
-            src="assets/supermariomates-preview.png"
-            alt="Super Mario Mates — 1º Primaria a 4º ESO"
+            src="assets/mathjump-preview.png"
+            alt="Math Jump — Grades 1–10 · 50 Worlds"
             width="1280"
             height="640"
             loading="eager"
@@ -72,22 +72,22 @@
         </a>
         <div class="card-body">
           <div class="card-top">
-            <h3>Super Mario Mates</h3>
-            <span id="smm-badge" class="badge badge-gold">Destacado</span>
+            <h3>Math Jump</h3>
+            <span id="mj-badge" class="badge badge-gold">Destacado</span>
           </div>
-          <p id="smm-desc" class="card-desc">
-            Plataformero educativo inspirado en Super Mario Bros para practicar matemáticas desde 1º de Primaria hasta 4º de ESO, en modo 1 o 2 jugadores por turnos.
+          <p id="mj-desc" class="card-desc">
+            Plataformero educativo arcade para practicar matemáticas desde 1º de Primaria hasta 4º de ESO, en modo 1 o 2 jugadores por turnos.
           </p>
           <div class="tags">
-            <span id="smm-tag-grades" class="tag">1º Primaria → 4º ESO</span>
-            <span id="smm-tag-players" class="tag">1–2 Jugadores</span>
-            <span id="smm-tag-worlds" class="tag">50 Mundos</span>
+            <span id="mj-tag-grades" class="tag">1º Primaria → 4º ESO</span>
+            <span id="mj-tag-players" class="tag">1–2 Jugadores</span>
+            <span id="mj-tag-worlds" class="tag">50 Mundos</span>
           </div>
           <div class="card-actions">
-            <a id="smm-play-btn" class="btn btn-primary" href="/supermariomates/">▶ Jugar ahora</a>
+            <a id="mj-play-btn" class="btn btn-primary" href="/mathjump/">▶ Jugar ahora</a>
             <a
               class="btn btn-ghost"
-              href="https://github.com/pgarevalo-games/supermariomates"
+              href="https://github.com/pgarevalo-games/mathjump"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -156,11 +156,11 @@
           countOne: '1 juego',
           countMany: (n) => n + ' juegos',
           featuredBadge: 'Destacado',
-          smmAria: 'Jugar a Super Mario Mates',
-          smmDesc: 'Plataformero educativo inspirado en Super Mario Bros para practicar matemáticas desde 1º de Primaria hasta 4º de ESO, en modo 1 o 2 jugadores por turnos.',
-          smmTagGrades: '1º Primaria → 4º ESO',
-          smmTagPlayers: '1–2 Jugadores',
-          smmTagWorlds: '50 Mundos',
+          mjAria: 'Jugar a Math Jump',
+          mjDesc: 'Plataformero educativo arcade para practicar matemáticas desde 1º de Primaria hasta 4º de ESO, en modo 1 o 2 jugadores por turnos.',
+          mjTagGrades: '1º Primaria → 4º ESO',
+          mjTagPlayers: '1–2 Jugadores',
+          mjTagWorlds: '50 Mundos',
           newBadge: 'Nuevo',
           rkAria: 'Jugar a RoscoKids',
           rkDesc: 'Juego del Rosco por voz en español para 1 o 2 jugadores con roscos independientes adaptados por edad (4–16 años) o nivel adulto (Fácil, Medio y Difícil), cámara en directo y reconocimiento de voz.',
@@ -180,11 +180,11 @@
           countOne: '1 game',
           countMany: (n) => n + ' games',
           featuredBadge: 'Featured',
-          smmAria: 'Play Super Mario Mates',
-          smmDesc: 'Educational platformer inspired by Super Mario Bros to practice math from Grade 1 to Grade 10 (1º Primaria – 4º ESO), in 1-player or turn-based 2-player mode.',
-          smmTagGrades: 'Grades 1 → 10',
-          smmTagPlayers: '1–2 Players',
-          smmTagWorlds: '50 Worlds',
+          mjAria: 'Play Math Jump',
+          mjDesc: 'Educational 2D arcade platformer to practice math from Grade 1 to Grade 10 (1º Primaria – 4º ESO), in 1-player or turn-based 2-player mode.',
+          mjTagGrades: 'Grades 1 → 10',
+          mjTagPlayers: '1–2 Players',
+          mjTagWorlds: '50 Worlds',
           newBadge: 'New',
           rkAria: 'Play RoscoKids',
           rkDesc: 'Voice-first Spanish alphabet wheel game for 1 or 2 players with independent wheels adapted by age (4–16) or adult difficulty (Easy, Medium, Hard), live webcam hub, and speech recognition.',
@@ -244,13 +244,13 @@
         document.getElementById('hero-eyebrow').textContent = s.eyebrow;
         document.getElementById('hero-subtitle').textContent = s.subtitle;
         document.getElementById('catalog-heading').textContent = s.catalogHeading;
-        document.getElementById('smm-media-link').setAttribute('aria-label', s.smmAria);
-        document.getElementById('smm-badge').textContent = s.featuredBadge;
-        document.getElementById('smm-desc').textContent = s.smmDesc;
-        document.getElementById('smm-tag-grades').textContent = s.smmTagGrades;
-        document.getElementById('smm-tag-players').textContent = s.smmTagPlayers;
-        document.getElementById('smm-tag-worlds').textContent = s.smmTagWorlds;
-        document.getElementById('smm-play-btn').textContent = s.playNow;
+        document.getElementById('mj-media-link').setAttribute('aria-label', s.mjAria);
+        document.getElementById('mj-badge').textContent = s.featuredBadge;
+        document.getElementById('mj-desc').textContent = s.mjDesc;
+        document.getElementById('mj-tag-grades').textContent = s.mjTagGrades;
+        document.getElementById('mj-tag-players').textContent = s.mjTagPlayers;
+        document.getElementById('mj-tag-worlds').textContent = s.mjTagWorlds;
+        document.getElementById('mj-play-btn').textContent = s.playNow;
         document.getElementById('rk-media-link').setAttribute('aria-label', s.rkAria);
         document.getElementById('rk-badge').textContent = s.newBadge;
         document.getElementById('rk-desc').textContent = s.rkDesc;
