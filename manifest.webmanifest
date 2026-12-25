@@ -1,0 +1,23 @@
+{
+  "name": "pgarevalo-games",
+  "short_name": "PG Games",
+  "description": "Free web games arcade by pgarevalo-games.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10152b",
+  "theme_color": "#141933",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

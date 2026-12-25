@@ -4,20 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141933" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="PG Games" />
   <meta name="description" content="Colección de juegos web gratuitos creados en pgarevalo-games." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="pgarevalo-games · Juegos Web" />
   <meta property="og:description" content="Colección de juegos web gratuitos jugables directamente desde el navegador." />
   <meta property="og:url" content="https://games.pgarevalo.com/" />
-  <meta property="og:image" content="https://games.pgarevalo.com/assets/icon.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://games.pgarevalo.com/assets/social-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="pgarevalo-games · Juegos Web" />
   <meta name="twitter:description" content="Colección de juegos web gratuitos jugables directamente desde el navegador." />
-  <meta name="twitter:image" content="https://games.pgarevalo.com/assets/icon.png" />
+  <meta name="twitter:image" content="https://games.pgarevalo.com/assets/social-preview.png" />
   <title>pgarevalo-games · Juegos Web</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -201,6 +207,17 @@
           }
           const saved = localStorage.getItem(LANG_KEY);
           if (saved === 'es' || saved === 'en') return saved;
+          if (typeof navigator !== 'undefined') {
+            const langs = Array.isArray(navigator.languages) && navigator.languages.length > 0
+              ? navigator.languages
+              : (navigator.language ? [navigator.language] : []);
+            for (const l of langs) {
+              const low = String(l || '').toLowerCase();
+              if (low.startsWith('es')) return 'es';
+              if (low.startsWith('en')) return 'en';
+            }
+            if (langs.length > 0) return 'en';
+          }
         } catch (_) {}
         return 'es';
       }
@@ -287,10 +304,21 @@
         card.dataset.hasDesc = repo.description ? 'true' : 'false';
 
         const media = document.createElement('a');
-        media.className = 'card-media card-media-fallback';
+        media.className = 'card-media';
         media.href = playUrl;
         media.setAttribute('aria-label', s.playAria(title));
-        media.innerHTML = '<span class="fallback-emoji" aria-hidden="true">🎮</span>';
+
+        const img = document.createElement('img');
+        img.src = playUrl + 'assets/social-preview.png';
+        img.alt = title;
+        img.width = 1280;
+        img.height = 640;
+        img.loading = 'lazy';
+        img.addEventListener('error', () => {
+          media.classList.add('card-media-fallback');
+          media.innerHTML = '<span class="fallback-emoji" aria-hidden="true">🎮</span>';
+        });
+        media.appendChild(img);
 
         const body = document.createElement('div');
         body.className = 'card-body';

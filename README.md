@@ -11,4 +11,5 @@ Hub web de juegos de la organización **pgarevalo-games**, publicado en **[https
 
 1. Crea un repositorio público en `pgarevalo-games` (por ejemplo `pgarevalo-games/mi-juego`).
 2. Activa **GitHub Pages** en ese repositorio (sin añadir Custom domain propio).
-3. Automáticamente quedará publicado en `https://games.pgarevalo.com/mi-juego/` y aparecerá listado en la portada.
+3. *(Opcional)* Incluye una imagen `assets/social-preview.png` (`1280×640`) en el repositorio del juego para que su tarjeta muestre portada automáticamente.
+4. Quedará publicado en `https://games.pgarevalo.com/mi-juego/` y aparecerá listado automáticamente en la portada.
