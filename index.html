@@ -50,7 +50,7 @@
 
     <section class="section-header" aria-label="Catálogo de juegos">
       <h2 id="catalog-heading">🕹️ Juegos disponibles</h2>
-      <span id="games-count" class="count-pill">1 juego</span>
+      <span id="games-count" class="count-pill">2 juegos</span>
     </section>
 
     <section id="games-grid" class="games-grid">
@@ -90,6 +90,43 @@
           </div>
         </div>
       </article>
+
+      <article class="game-card featured" data-repo="roscokids">
+        <a id="rk-media-link" class="card-media" href="/roscokids/" aria-label="Jugar a RoscoKids">
+          <img
+            src="assets/roscokids-preview.png"
+            alt="RoscoKids — Pasapalabra por voz para niños y adultos"
+            width="1280"
+            height="640"
+            loading="eager"
+          />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <h3>RoscoKids</h3>
+            <span id="rk-badge" class="badge badge-sky">Nuevo</span>
+          </div>
+          <p id="rk-desc" class="card-desc">
+            Pasapalabra por voz en español para 1 o 2 jugadores con roscos independientes adaptados por edad (4–16 años) o nivel adulto (Fácil, Medio y Difícil), cámara en directo y reconocimiento de voz.
+          </p>
+          <div class="tags">
+            <span id="rk-tag-ages" class="tag">4–16 años + Adultos</span>
+            <span id="rk-tag-players" class="tag">1–2 Jugadores</span>
+            <span id="rk-tag-voice" class="tag">Por voz</span>
+          </div>
+          <div class="card-actions">
+            <a id="rk-play-btn" class="btn btn-primary" href="/roscokids/">▶ Jugar ahora</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/pgarevalo-games/roscokids"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <footer class="footer">
@@ -118,6 +155,12 @@
           smmTagGrades: '1º Primaria → 4º ESO',
           smmTagPlayers: '1–2 Jugadores',
           smmTagWorlds: '50 Mundos',
+          newBadge: 'Nuevo',
+          rkAria: 'Jugar a RoscoKids',
+          rkDesc: 'Pasapalabra por voz en español para 1 o 2 jugadores con roscos independientes adaptados por edad (4–16 años) o nivel adulto (Fácil, Medio y Difícil), cámara en directo y reconocimiento de voz.',
+          rkTagAges: '4–16 años + Adultos',
+          rkTagPlayers: '1–2 Jugadores',
+          rkTagVoice: 'Por voz',
           playNow: '▶ Jugar ahora',
           playAria: (name) => 'Jugar a ' + name,
           fallbackDesc: 'Juego web de pgarevalo-games.',
@@ -136,6 +179,12 @@
           smmTagGrades: 'Grades 1 → 10',
           smmTagPlayers: '1–2 Players',
           smmTagWorlds: '50 Worlds',
+          newBadge: 'New',
+          rkAria: 'Play RoscoKids',
+          rkDesc: 'Voice-first Spanish Pasapalabra for 1 or 2 players with independent wheels adapted by age (4–16) or adult difficulty (Easy, Medium, Hard), live webcam hub, and speech recognition.',
+          rkTagAges: 'Ages 4–16 + Adults',
+          rkTagPlayers: '1–2 Players',
+          rkTagVoice: 'Voice-first',
           playNow: '▶ Play now',
           playAria: (name) => 'Play ' + name,
           fallbackDesc: 'Web game by pgarevalo-games.',
@@ -185,6 +234,13 @@
         document.getElementById('smm-tag-players').textContent = s.smmTagPlayers;
         document.getElementById('smm-tag-worlds').textContent = s.smmTagWorlds;
         document.getElementById('smm-play-btn').textContent = s.playNow;
+        document.getElementById('rk-media-link').setAttribute('aria-label', s.rkAria);
+        document.getElementById('rk-badge').textContent = s.newBadge;
+        document.getElementById('rk-desc').textContent = s.rkDesc;
+        document.getElementById('rk-tag-ages').textContent = s.rkTagAges;
+        document.getElementById('rk-tag-players').textContent = s.rkTagPlayers;
+        document.getElementById('rk-tag-voice').textContent = s.rkTagVoice;
+        document.getElementById('rk-play-btn').textContent = s.playNow;
         document.getElementById('footer-hosted').textContent = s.footerHosted;
 
         grid.querySelectorAll('.game-card[data-dynamic="true"]').forEach((card) => {
