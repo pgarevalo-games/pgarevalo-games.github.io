@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141933" />
+  <meta name="description" content="Colección de juegos web gratuitos creados en pgarevalo-games." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="pgarevalo-games · Juegos Web" />
+  <meta property="og:description" content="Colección de juegos web gratuitos jugables directamente desde el navegador." />
+  <meta property="og:url" content="https://games.pgarevalo.com/" />
+  <meta property="og:image" content="https://games.pgarevalo.com/assets/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="pgarevalo-games · Juegos Web" />
+  <meta name="twitter:description" content="Colección de juegos web gratuitos jugables directamente desde el navegador." />
+  <meta name="twitter:image" content="https://games.pgarevalo.com/assets/icon.png" />
+  <title>pgarevalo-games · Juegos Web</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="arcade-bg" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <img
+        class="org-avatar"
+        src="assets/icon.png"
+        alt="Icono de pgarevalo-games"
+        width="104"
+        height="104"
+      />
+      <div class="hero-copy">
+        <div class="eyebrow">🎮 ARCADE WEB</div>
+        <h1>pgarevalo-games</h1>
+        <p class="subtitle">
+          Juegos web gratuitos listos para jugar al instante desde ordenador, móvil o tablet.
+        </p>
+      </div>
+    </header>
+
+    <section class="section-header" aria-label="Catálogo de juegos">
+      <h2>🕹️ Juegos disponibles</h2>
+      <span id="games-count" class="count-pill">1 juego</span>
+    </section>
+
+    <section id="games-grid" class="games-grid">
+      <article class="game-card featured" data-repo="supermariomates">
+        <a class="card-media" href="/supermariomates/" aria-label="Jugar a Super Mario Mates">
+          <img
+            src="assets/supermariomates-preview.png"
+            alt="Super Mario Mates — 1º Primaria a 4º ESO"
+            width="1280"
+            height="640"
+            loading="eager"
+          />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <h3>Super Mario Mates</h3>
+            <span class="badge badge-gold">Destacado</span>
+          </div>
+          <p class="card-desc">
+            Plataformero educativo inspirado en Super Mario Bros para practicar matemáticas desde 1º de Primaria hasta 4º de ESO, en modo 1 o 2 jugadores por turnos.
+          </p>
+          <div class="tags">
+            <span class="tag">1º Primaria → 4º ESO</span>
+            <span class="tag">1–2 Jugadores</span>
+            <span class="tag">50 Mundos</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="/supermariomates/">▶ Jugar ahora</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/pgarevalo-games/supermariomates"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Alojado en <a href="https://github.com/pgarevalo-games" target="_blank" rel="noopener noreferrer">github.com/pgarevalo-games</a></span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span><a href="https://blog.pgarevalo.com" target="_blank" rel="noopener noreferrer">blog.pgarevalo.com</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function loadOrgGames() {
+      const ORG = 'pgarevalo-games';
+      const CACHE_KEY = 'pgarevalo_games_repos_v1';
+      const CACHE_TTL_MS = 10 * 60 * 1000;
+      const grid = document.getElementById('games-grid');
+      const countEl = document.getElementById('games-count');
+
+      function updateCount() {
+        const total = grid.querySelectorAll('.game-card').length;
+        countEl.textContent = total === 1 ? '1 juego' : total + ' juegos';
+      }
+
+      function formatTitle(name) {
+        return name
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, (ch) => ch.toUpperCase());
+      }
+
+      function appendRepoCard(repo) {
+        const slug = repo.name.toLowerCase();
+        if (slug === ORG + '.github.io' || slug === '.github') return;
+        if (!repo.has_pages || repo.archived || repo.disabled) return;
+        if (grid.querySelector('[data-repo="' + CSS.escape(slug) + '"]')) return;
+
+        const playUrl = '/' + encodeURIComponent(repo.name) + '/';
+        const card = document.createElement('article');
+        card.className = 'game-card';
+        card.dataset.repo = slug;
+
+        const media = document.createElement('a');
+        media.className = 'card-media card-media-fallback';
+        media.href = playUrl;
+        media.setAttribute('aria-label', 'Jugar a ' + formatTitle(repo.name));
+        media.innerHTML = '<span class="fallback-emoji" aria-hidden="true">🎮</span>';
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+        const h3 = document.createElement('h3');
+        h3.textContent = formatTitle(repo.name);
+        top.appendChild(h3);
+
+        if (repo.language) {
+          const badge = document.createElement('span');
+          badge.className = 'badge badge-sky';
+          badge.textContent = repo.language;
+          top.appendChild(badge);
+        }
+
+        const desc = document.createElement('p');
+        desc.className = 'card-desc';
+        desc.textContent = repo.description || 'Juego web de pgarevalo-games.';
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const playBtn = document.createElement('a');
+        playBtn.className = 'btn btn-primary';
+        playBtn.href = playUrl;
+        playBtn.textContent = '▶ Jugar ahora';
+
+        const codeBtn = document.createElement('a');
+        codeBtn.className = 'btn btn-ghost';
+        codeBtn.href = repo.html_url;
+        codeBtn.target = '_blank';
+        codeBtn.rel = 'noopener noreferrer';
+        codeBtn.textContent = 'GitHub ↗';
+
+        actions.append(playBtn, codeBtn);
+        body.append(top, desc, actions);
+        card.append(media, body);
+        grid.appendChild(card);
+      }
+
+      function renderRepos(repos) {
+        if (!Array.isArray(repos)) return;
+        repos.forEach(appendRepoCard);
+        updateCount();
+      }
+
+      try {
+        const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+            renderRepos(cached.data);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      fetch('https://api.github.com/orgs/' + ORG + '/repos?sort=updated&per_page=100', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((repos) => {
+          if (!repos) return;
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: repos }));
+          } catch (_) {}
+          renderRepos(repos);
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>
