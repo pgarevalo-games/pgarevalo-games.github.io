@@ -1,15 +1,19 @@
+<p align="center">
+  <img src="assets/icon.png" alt="pgarevalo-games" width="112" />
+</p>
+
 # 🎮 pgarevalo-games
 
-Hub web de juegos de la organización **pgarevalo-games**, publicado en **[https://games.pgarevalo.com](https://games.pgarevalo.com)**.
+Web games hub for the **pgarevalo-games** organization, published at **[https://games.pgarevalo.com](https://games.pgarevalo.com)** with an **ES / EN** language switcher synced across games.
 
-## Juegos publicados
+## Published Games
 
-- **[Super Mario Mates](https://games.pgarevalo.com/supermariomates/)** — Juego educativo de matemáticas (1º de Primaria a 4º de ESO).
-- **[RoscoKids](https://games.pgarevalo.com/roscokids/)** — Juego del Rosco por voz en español para 1 o 2 jugadores (niños de 4–16 años y adultos en 3 niveles).
+- **[Super Mario Mates](https://games.pgarevalo.com/supermariomates/)** — Educational math platformer covering Grades 1–10 (`1º Primaria` to `4º ESO`) in 1-player or turn-based 2-player mode (`ES / EN`).
+- **[RoscoKids](https://games.pgarevalo.com/roscokids/)** — Voice-first Spanish alphabet wheel game (*El Rosco*) for 1 or 2 players (ages 4–16 and adults across 3 difficulty levels).
 
-## Cómo añadir un nuevo juego
+## How to Add a New Game
 
-1. Crea un repositorio público en `pgarevalo-games` (por ejemplo `pgarevalo-games/mi-juego`).
-2. Activa **GitHub Pages** en ese repositorio (sin añadir Custom domain propio).
-3. *(Opcional)* Incluye una imagen `assets/social-preview.png` (`1280×640`) en el repositorio del juego para que su tarjeta muestre portada automáticamente.
-4. Quedará publicado en `https://games.pgarevalo.com/mi-juego/` y aparecerá listado automáticamente en la portada.
+1. Create a public repository under `pgarevalo-games` (for example, `pgarevalo-games/my-game`).
+2. Enable **GitHub Pages** in that repository (leave **Custom domain** blank).
+3. *(Optional)* Add a `1280×640` banner at `assets/social-preview.png` inside the game repository so its hub card automatically displays cover artwork.
+4. The game will automatically be served at `https://games.pgarevalo.com/my-game/` and listed on the hub page.
