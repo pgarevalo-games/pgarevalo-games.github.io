@@ -5,7 +5,7 @@ Hub web de juegos de la organización **pgarevalo-games**, publicado en **[https
 ## Juegos publicados
 
 - **[Super Mario Mates](https://games.pgarevalo.com/supermariomates/)** — Juego educativo de matemáticas (1º de Primaria a 4º de ESO).
-- **[RoscoKids](https://games.pgarevalo.com/roscokids/)** — Pasapalabra por voz en español para 1 o 2 jugadores (niños de 4–16 años y adultos en 3 niveles).
+- **[RoscoKids](https://games.pgarevalo.com/roscokids/)** — Juego del Rosco por voz en español para 1 o 2 jugadores (niños de 4–16 años y adultos en 3 niveles).
 
 ## Cómo añadir un nuevo juego
 
