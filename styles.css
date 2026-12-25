@@ -47,7 +47,49 @@ body {
   z-index: 1;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 40px 20px 48px;
+  padding: 20px 20px 48px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--surface-border);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.active {
+  background: var(--gold);
+  color: #1c1509;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.35);
 }
 
 .hero {
@@ -301,7 +343,11 @@ body {
 
 @media (max-width: 640px) {
   .container {
-    padding: 24px 14px 36px;
+    padding: 14px 14px 36px;
+  }
+
+  .top-bar {
+    margin-bottom: 10px;
   }
 
   .hero {

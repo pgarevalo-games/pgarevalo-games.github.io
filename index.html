@@ -24,6 +24,13 @@
   <div class="arcade-bg" aria-hidden="true"></div>
 
   <main class="container">
+    <div class="top-bar">
+      <div class="lang-switcher" role="group" aria-label="Idioma / Language">
+        <button id="btn-lang-es" type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        <button id="btn-lang-en" type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
     <header class="hero">
       <img
         class="org-avatar"
@@ -33,22 +40,22 @@
         height="104"
       />
       <div class="hero-copy">
-        <div class="eyebrow">🎮 ARCADE WEB</div>
+        <div id="hero-eyebrow" class="eyebrow">🎮 ARCADE WEB</div>
         <h1>pgarevalo-games</h1>
-        <p class="subtitle">
+        <p id="hero-subtitle" class="subtitle">
           Juegos web gratuitos listos para jugar al instante desde ordenador, móvil o tablet.
         </p>
       </div>
     </header>
 
     <section class="section-header" aria-label="Catálogo de juegos">
-      <h2>🕹️ Juegos disponibles</h2>
+      <h2 id="catalog-heading">🕹️ Juegos disponibles</h2>
       <span id="games-count" class="count-pill">1 juego</span>
     </section>
 
     <section id="games-grid" class="games-grid">
       <article class="game-card featured" data-repo="supermariomates">
-        <a class="card-media" href="/supermariomates/" aria-label="Jugar a Super Mario Mates">
+        <a id="smm-media-link" class="card-media" href="/supermariomates/" aria-label="Jugar a Super Mario Mates">
           <img
             src="assets/supermariomates-preview.png"
             alt="Super Mario Mates — 1º Primaria a 4º ESO"
@@ -60,18 +67,18 @@
         <div class="card-body">
           <div class="card-top">
             <h3>Super Mario Mates</h3>
-            <span class="badge badge-gold">Destacado</span>
+            <span id="smm-badge" class="badge badge-gold">Destacado</span>
           </div>
-          <p class="card-desc">
+          <p id="smm-desc" class="card-desc">
             Plataformero educativo inspirado en Super Mario Bros para practicar matemáticas desde 1º de Primaria hasta 4º de ESO, en modo 1 o 2 jugadores por turnos.
           </p>
           <div class="tags">
-            <span class="tag">1º Primaria → 4º ESO</span>
-            <span class="tag">1–2 Jugadores</span>
-            <span class="tag">50 Mundos</span>
+            <span id="smm-tag-grades" class="tag">1º Primaria → 4º ESO</span>
+            <span id="smm-tag-players" class="tag">1–2 Jugadores</span>
+            <span id="smm-tag-worlds" class="tag">50 Mundos</span>
           </div>
           <div class="card-actions">
-            <a class="btn btn-primary" href="/supermariomates/">▶ Jugar ahora</a>
+            <a id="smm-play-btn" class="btn btn-primary" href="/supermariomates/">▶ Jugar ahora</a>
             <a
               class="btn btn-ghost"
               href="https://github.com/pgarevalo-games/supermariomates"
@@ -86,22 +93,120 @@
     </section>
 
     <footer class="footer">
-      <span>Alojado en <a href="https://github.com/pgarevalo-games" target="_blank" rel="noopener noreferrer">github.com/pgarevalo-games</a></span>
+      <span><span id="footer-hosted">Alojado en</span> <a href="https://github.com/pgarevalo-games" target="_blank" rel="noopener noreferrer">github.com/pgarevalo-games</a></span>
     </footer>
   </main>
 
   <script>
-    (function loadOrgGames() {
+    (function initHub() {
       const ORG = 'pgarevalo-games';
+      const LANG_KEY = 'pgarevalo_games_lang';
       const CACHE_KEY = 'pgarevalo_games_repos_v1';
       const CACHE_TTL_MS = 10 * 60 * 1000;
+
+      const STRINGS = {
+        es: {
+          docTitle: 'pgarevalo-games · Juegos Web',
+          eyebrow: '🎮 ARCADE WEB',
+          subtitle: 'Juegos web gratuitos listos para jugar al instante desde ordenador, móvil o tablet.',
+          catalogHeading: '🕹️ Juegos disponibles',
+          countOne: '1 juego',
+          countMany: (n) => n + ' juegos',
+          featuredBadge: 'Destacado',
+          smmAria: 'Jugar a Super Mario Mates',
+          smmDesc: 'Plataformero educativo inspirado en Super Mario Bros para practicar matemáticas desde 1º de Primaria hasta 4º de ESO, en modo 1 o 2 jugadores por turnos.',
+          smmTagGrades: '1º Primaria → 4º ESO',
+          smmTagPlayers: '1–2 Jugadores',
+          smmTagWorlds: '50 Mundos',
+          playNow: '▶ Jugar ahora',
+          playAria: (name) => 'Jugar a ' + name,
+          fallbackDesc: 'Juego web de pgarevalo-games.',
+          footerHosted: 'Alojado en'
+        },
+        en: {
+          docTitle: 'pgarevalo-games · Web Games',
+          eyebrow: '🎮 WEB ARCADE',
+          subtitle: 'Free web games ready to play instantly on desktop, mobile, or tablet.',
+          catalogHeading: '🕹️ Available Games',
+          countOne: '1 game',
+          countMany: (n) => n + ' games',
+          featuredBadge: 'Featured',
+          smmAria: 'Play Super Mario Mates',
+          smmDesc: 'Educational platformer inspired by Super Mario Bros to practice math from Grade 1 to Grade 10 (1º Primaria – 4º ESO), in 1-player or turn-based 2-player mode.',
+          smmTagGrades: 'Grades 1 → 10',
+          smmTagPlayers: '1–2 Players',
+          smmTagWorlds: '50 Worlds',
+          playNow: '▶ Play now',
+          playAria: (name) => 'Play ' + name,
+          fallbackDesc: 'Web game by pgarevalo-games.',
+          footerHosted: 'Hosted on'
+        }
+      };
+
+      function detectLang() {
+        try {
+          const param = new URLSearchParams(window.location.search).get('lang');
+          if (param === 'es' || param === 'en') {
+            localStorage.setItem(LANG_KEY, param);
+            return param;
+          }
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved === 'es' || saved === 'en') return saved;
+        } catch (_) {}
+        return 'es';
+      }
+
+      let currentLang = detectLang();
       const grid = document.getElementById('games-grid');
       const countEl = document.getElementById('games-count');
+      const btnEs = document.getElementById('btn-lang-es');
+      const btnEn = document.getElementById('btn-lang-en');
 
       function updateCount() {
+        const s = STRINGS[currentLang];
         const total = grid.querySelectorAll('.game-card').length;
-        countEl.textContent = total === 1 ? '1 juego' : total + ' juegos';
+        countEl.textContent = total === 1 ? s.countOne : s.countMany(total);
       }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'es';
+        try { localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
+        document.documentElement.lang = currentLang;
+
+        const s = STRINGS[currentLang];
+        document.title = s.docTitle;
+        document.getElementById('hero-eyebrow').textContent = s.eyebrow;
+        document.getElementById('hero-subtitle').textContent = s.subtitle;
+        document.getElementById('catalog-heading').textContent = s.catalogHeading;
+        document.getElementById('smm-media-link').setAttribute('aria-label', s.smmAria);
+        document.getElementById('smm-badge').textContent = s.featuredBadge;
+        document.getElementById('smm-desc').textContent = s.smmDesc;
+        document.getElementById('smm-tag-grades').textContent = s.smmTagGrades;
+        document.getElementById('smm-tag-players').textContent = s.smmTagPlayers;
+        document.getElementById('smm-tag-worlds').textContent = s.smmTagWorlds;
+        document.getElementById('smm-play-btn').textContent = s.playNow;
+        document.getElementById('footer-hosted').textContent = s.footerHosted;
+
+        grid.querySelectorAll('.game-card[data-dynamic="true"]').forEach((card) => {
+          const playBtn = card.querySelector('.btn-primary');
+          const media = card.querySelector('.card-media');
+          const desc = card.querySelector('.card-desc');
+          const title = card.dataset.title || '';
+          if (playBtn) playBtn.textContent = s.playNow;
+          if (media) media.setAttribute('aria-label', s.playAria(title));
+          if (desc && card.dataset.hasDesc !== 'true') desc.textContent = s.fallbackDesc;
+        });
+
+        btnEs.classList.toggle('active', currentLang === 'es');
+        btnEn.classList.toggle('active', currentLang === 'en');
+        btnEs.setAttribute('aria-pressed', String(currentLang === 'es'));
+        btnEn.setAttribute('aria-pressed', String(currentLang === 'en'));
+
+        updateCount();
+      }
+
+      btnEs.addEventListener('click', () => applyLanguage('es'));
+      btnEn.addEventListener('click', () => applyLanguage('en'));
 
       function formatTitle(name) {
         return name
@@ -115,15 +220,20 @@
         if (!repo.has_pages || repo.archived || repo.disabled) return;
         if (grid.querySelector('[data-repo="' + CSS.escape(slug) + '"]')) return;
 
+        const s = STRINGS[currentLang];
+        const title = formatTitle(repo.name);
         const playUrl = '/' + encodeURIComponent(repo.name) + '/';
         const card = document.createElement('article');
         card.className = 'game-card';
         card.dataset.repo = slug;
+        card.dataset.dynamic = 'true';
+        card.dataset.title = title;
+        card.dataset.hasDesc = repo.description ? 'true' : 'false';
 
         const media = document.createElement('a');
         media.className = 'card-media card-media-fallback';
         media.href = playUrl;
-        media.setAttribute('aria-label', 'Jugar a ' + formatTitle(repo.name));
+        media.setAttribute('aria-label', s.playAria(title));
         media.innerHTML = '<span class="fallback-emoji" aria-hidden="true">🎮</span>';
 
         const body = document.createElement('div');
@@ -132,7 +242,7 @@
         const top = document.createElement('div');
         top.className = 'card-top';
         const h3 = document.createElement('h3');
-        h3.textContent = formatTitle(repo.name);
+        h3.textContent = title;
         top.appendChild(h3);
 
         if (repo.language) {
@@ -144,7 +254,7 @@
 
         const desc = document.createElement('p');
         desc.className = 'card-desc';
-        desc.textContent = repo.description || 'Juego web de pgarevalo-games.';
+        desc.textContent = repo.description || s.fallbackDesc;
 
         const actions = document.createElement('div');
         actions.className = 'card-actions';
@@ -152,7 +262,7 @@
         const playBtn = document.createElement('a');
         playBtn.className = 'btn btn-primary';
         playBtn.href = playUrl;
-        playBtn.textContent = '▶ Jugar ahora';
+        playBtn.textContent = s.playNow;
 
         const codeBtn = document.createElement('a');
         codeBtn.className = 'btn btn-ghost';
@@ -172,6 +282,8 @@
         repos.forEach(appendRepoCard);
         updateCount();
       }
+
+      applyLanguage(currentLang);
 
       try {
         const cachedRaw = sessionStorage.getItem(CACHE_KEY);
