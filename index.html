@@ -57,7 +57,7 @@
 
     <section class="section-header" aria-label="Catálogo de juegos">
       <h2 id="catalog-heading">🕹️ Juegos disponibles</h2>
-      <span id="games-count" class="count-pill">2 juegos</span>
+      <span id="games-count" class="count-pill">4 juegos</span>
     </section>
 
     <section id="games-grid" class="games-grid">
@@ -134,6 +134,80 @@
           </div>
         </div>
       </article>
+
+      <article class="game-card featured" data-repo="orbitty">
+        <a id="orb-media-link" class="card-media" href="/orbitty/" aria-label="Jugar a Orbitty">
+          <img
+            src="assets/orbitty-preview.png"
+            alt="Orbitty — Orbital Mechanics Lab"
+            width="1280"
+            height="640"
+            loading="eager"
+          />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <h3>Orbitty</h3>
+            <span id="orb-badge" class="badge badge-sky">Nuevo</span>
+          </div>
+          <p id="orb-desc" class="card-desc">
+            Laboratorio interactivo de mecánica orbital con física real RK4, misiones guiadas, transferencias de Hohmann, sobrevuelos lunares, contrarreloj y cuestionarios adaptados de 5 a 14+ años.
+          </p>
+          <div class="tags">
+            <span id="orb-tag-ages" class="tag">5–14+ años</span>
+            <span id="orb-tag-modes" class="tag">4 Modos</span>
+            <span id="orb-tag-physics" class="tag">Física orbital</span>
+          </div>
+          <div class="card-actions">
+            <a id="orb-play-btn" class="btn btn-primary" href="/orbitty/">▶ Jugar ahora</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/pgarevalo-games/orbitty"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card featured" data-repo="volovo">
+        <a id="vol-media-link" class="card-media" href="/volovo/" aria-label="Jugar a Volovo">
+          <img
+            src="assets/volovo-preview.png"
+            alt="Volovo — 3D Spain Drone Delivery"
+            width="1280"
+            height="640"
+            loading="eager"
+          />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <h3>Volovo</h3>
+            <span id="vol-badge" class="badge badge-sky">Nuevo</span>
+          </div>
+          <p id="vol-desc" class="card-desc">
+            Juego educativo de reparto 3D con dron sobre mapas reales de España para desbloquear las 50 provincias, Ceuta y Melilla, descubrir monumentos y coleccionar postales y sellos regionales.
+          </p>
+          <div class="tags">
+            <span id="vol-tag-capitals" class="tag">52 Capitales</span>
+            <span id="vol-tag-map" class="tag">Mapa real 3D</span>
+            <span id="vol-tag-geo" class="tag">Geografía de España</span>
+          </div>
+          <div class="card-actions">
+            <a id="vol-play-btn" class="btn btn-primary" href="/volovo/">▶ Jugar ahora</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/pgarevalo-games/volovo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <footer class="footer">
@@ -168,6 +242,16 @@
           rkTagAges: '4–16 años + Adultos',
           rkTagPlayers: '1–2 Jugadores',
           rkTagVoice: 'Por voz',
+          orbAria: 'Jugar a Orbitty',
+          orbDesc: 'Laboratorio interactivo de mecánica orbital con física real RK4, misiones guiadas, transferencias de Hohmann, sobrevuelos lunares, contrarreloj y cuestionarios adaptados de 5 a 14+ años.',
+          orbTagAges: '5–14+ años',
+          orbTagModes: '4 Modos',
+          orbTagPhysics: 'Física orbital',
+          volAria: 'Jugar a Volovo',
+          volDesc: 'Juego educativo de reparto 3D con dron sobre mapas reales de España para desbloquear las 50 provincias, Ceuta y Melilla, descubrir monumentos y coleccionar postales y sellos regionales.',
+          volTagCapitals: '52 Capitales',
+          volTagMap: 'Mapa real 3D',
+          volTagGeo: 'Geografía de España',
           playNow: '▶ Jugar ahora',
           playAria: (name) => 'Jugar a ' + name,
           fallbackDesc: 'Juego web de pgarevalo-games.',
@@ -192,6 +276,16 @@
           rkTagAges: 'Ages 4–16 + Adults',
           rkTagPlayers: '1–2 Players',
           rkTagVoice: 'Voice-first',
+          orbAria: 'Play Orbitty',
+          orbDesc: 'Interactive orbital mechanics lab with real RK4 gravity physics, guided missions, Hohmann transfers, lunar flybys, timed precision drills, and visual quizzes for ages 5–14+.',
+          orbTagAges: 'Ages 5–14+',
+          orbTagModes: '4 Modes',
+          orbTagPhysics: 'Orbital physics',
+          volAria: 'Play Volovo',
+          volDesc: 'Educational 3D drone delivery game over real maps of Spain to unlock all 50 provinces plus Ceuta & Melilla, discover iconic landmarks, and collect postcards and regional stamps.',
+          volTagCapitals: '52 Capitals',
+          volTagMap: '3D Real Map',
+          volTagGeo: 'Spain Geography',
           playNow: '▶ Play now',
           playAria: (name) => 'Play ' + name,
           fallbackDesc: 'Web game by pgarevalo-games.',
@@ -259,6 +353,20 @@
         document.getElementById('rk-tag-players').textContent = s.rkTagPlayers;
         document.getElementById('rk-tag-voice').textContent = s.rkTagVoice;
         document.getElementById('rk-play-btn').textContent = s.playNow;
+        document.getElementById('orb-media-link').setAttribute('aria-label', s.orbAria);
+        document.getElementById('orb-badge').textContent = s.newBadge;
+        document.getElementById('orb-desc').textContent = s.orbDesc;
+        document.getElementById('orb-tag-ages').textContent = s.orbTagAges;
+        document.getElementById('orb-tag-modes').textContent = s.orbTagModes;
+        document.getElementById('orb-tag-physics').textContent = s.orbTagPhysics;
+        document.getElementById('orb-play-btn').textContent = s.playNow;
+        document.getElementById('vol-media-link').setAttribute('aria-label', s.volAria);
+        document.getElementById('vol-badge').textContent = s.newBadge;
+        document.getElementById('vol-desc').textContent = s.volDesc;
+        document.getElementById('vol-tag-capitals').textContent = s.volTagCapitals;
+        document.getElementById('vol-tag-map').textContent = s.volTagMap;
+        document.getElementById('vol-tag-geo').textContent = s.volTagGeo;
+        document.getElementById('vol-play-btn').textContent = s.playNow;
         document.getElementById('footer-hosted').textContent = s.footerHosted;
 
         grid.querySelectorAll('.game-card[data-dynamic="true"]').forEach((card) => {
