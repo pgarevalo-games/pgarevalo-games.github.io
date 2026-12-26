@@ -218,6 +218,7 @@
   <script>
     (function initHub() {
       const ORG = 'pgarevalo-games';
+      const EXCLUDED_REPOS = new Set([ORG + '.github.io', '.github', 'casaestebines']);
       const LANG_KEY = 'pgarevalo_games_lang';
       const CACHE_KEY = 'pgarevalo_games_repos_v1';
       const CACHE_TTL_MS = 10 * 60 * 1000;
@@ -423,7 +424,7 @@
 
       function appendRepoCard(repo) {
         const slug = repo.name.toLowerCase();
-        if (slug === ORG + '.github.io' || slug === '.github') return;
+        if (EXCLUDED_REPOS.has(slug)) return;
         if (!repo.has_pages || repo.archived || repo.disabled) return;
         if (grid.querySelector('[data-repo="' + CSS.escape(slug) + '"]')) return;
 
